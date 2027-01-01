@@ -1,0 +1,19 @@
+{"t": 15.43, "event": "started", "pot": 4, "dish": "roast", "score": 0}
+{"t": 35.02, "event": "started", "pot": 0, "dish": "roast", "score": 0}
+{"t": 57.51, "event": "started", "pot": 2, "dish": "egg", "score": 0}
+{"t": 65.51, "event": "taken", "pot": 4, "dish": "roast", "state": "warm", "score": 0}
+{"t": 75.25, "event": "served", "pot": 4, "dish": "roast", "state": "warm", "score": 20}
+{"t": 83.79, "event": "taken", "pot": 0, "dish": "roast", "state": "warm", "score": 20}
+{"t": 92.88, "event": "served", "pot": 0, "dish": "roast", "state": "warm", "score": 40}
+{"t": 103.66, "event": "taken", "pot": 2, "dish": "egg", "state": "cold", "score": 40}
+{"t": 113.7, "event": "served", "pot": 2, "dish": "egg", "state": "cold", "score": 60}
+{"t": 135.64, "event": "started", "pot": 3, "dish": "mushroom", "score": 60}
+{"t": 158.13, "event": "started", "pot": 5, "dish": "roast", "score": 60}
+{"t": 178.59, "event": "started", "pot": 1, "dish": "egg", "score": 60}
+{"t": 189.12, "event": "taken", "pot": 1, "dish": "egg", "state": "warm", "score": 60}
+{"t": 197.71, "event": "served", "pot": 1, "dish": "egg", "state": "warm", "score": 80}
+{"t": 208.06, "event": "taken", "pot": 5, "dish": "roast", "state": "warm", "score": 80}
+{"t": 218.53, "event": "served", "pot": 5, "dish": "roast", "state": "warm", "score": 100}
+{"t": 227.93, "event": "taken", "pot": 3, "dish": "mushroom", "state": "warm", "score": 100}
+{"t": 236.16, "event": "served", "pot": 3, "dish": "mushroom", "state": "warm", "score": 120}
+{"t": 236.16, "event": "all_served", "score": 120}

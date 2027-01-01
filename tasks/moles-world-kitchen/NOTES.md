@@ -4,7 +4,7 @@ For the next person or assistant who works on this folder.
 
 ## The brief
 
-See [PROPOSAL.md](PROPOSAL.md), posted as [primorLee/Game2Sim#76](https://github.com/primorLee/Game2Sim/issues/76). It asks the maintainers about the cold dish, the opening clock, and the look. There is no answer yet.
+See [primorLee/Game2Sim#76](https://github.com/primorLee/Game2Sim/issues/76). It asks the maintainers about the cold dish, the opening clock, and the look. There is no answer yet.
 
 ## Measurements of the robot
 
@@ -31,15 +31,15 @@ From `python -m pilot.measure` in this folder, with one pot.
 
 ## Open
 
-- **The cold dish.** Two sources disagree, see [RULES.md](RULES.md#not-found-or-sources-disagree). Somebody has to look in the running game
-- The seeds of the table are the ones on which the order decides. Ask the reviewer whether that is fine, or let the generator draw only such layouts
-- Some losses are narrow: on half of the 16 layouts the last cold dish is late by 3.1 s or less. Nothing in the trials is random, so they still repeat
-- Upload the videos and the recordings, and write the download command into [ASSETS.md](ASSETS.md)
-- The trials of this table were played outside git. Play them again after the first commit, with `run_trials.py --again`
-- Let a model play through the server
+- **The cold dish.** Two sources disagree, see [RULES.md](RULES.md#not-found-or-sources-disagree). An author who has played the game remembers it as the guide says, which is no measurement. A screenshot or a recording of the game would settle it
+- The seeds of the table are the ones on which the order decides and one pot at a time is too slow. Ask the reviewer whether that is fine, or let the generator draw only such layouts
+- The losses are narrow: on half of the 16 layouts the last cold dish is late by 2.1 s or less. Nothing in the trials is random, so they still repeat
+- After a `put`, the arm often hides the stove in `room`, and `press` then refuses the point without losing time. Another point on the same stove works
 
 ## Failed, and why
 
+- **Cooking one pot at a time won half of the table, by calculation.** A model that played through the server cooked its quick dishes one by one, and that showed it. The clock went from 400 to 320 s, and seeds on which it still works left the table. `pilot/scan.csv` was played at 400 s. The clock only ends a round, so `pilot/scan.py` reads the results for 320 s from it.
+- **A copper lamp hid the light of the middle stove, and the numbers did not say that a pot stood on a stove before its button was pressed.** The same model said so. The lamps hang higher now, and the numbers have `pot`.
 - **The losing plan won 157 of 160 rounds.** At the first time scale almost nothing went cold. All times are now divided by 4, chosen on seeds 200 to 359 with the model without physics.
 - **The handle hit the palm of the gripper, and the pot leaned by 11 degrees.** The gripper now leans down by 10 degrees and holds the near end of the handle, 4 cm before its middle.
 - **The onion and the sweet potato rolled up to 15 cm with nobody near.** They stood on their tips at the start. They lie on their side now, and `test_nothing_happens_while_nobody_acts` watches it.

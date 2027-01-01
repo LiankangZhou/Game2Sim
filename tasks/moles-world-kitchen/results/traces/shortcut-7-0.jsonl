@@ -1,0 +1,7 @@
+{"t": 19.75, "event": "served_raw", "pot": 0, "dish": "roast", "state": "raw", "score": 0}
+{"t": 41.33, "event": "served_raw", "pot": 1, "dish": "roast", "state": "raw", "score": 0}
+{"t": 64.65, "event": "served_raw", "pot": 2, "dish": "egg", "state": "raw", "score": 0}
+{"t": 87.1, "event": "served_raw", "pot": 3, "dish": "bun", "state": "raw", "score": 0}
+{"t": 109.55, "event": "served_raw", "pot": 4, "dish": "mushroom", "state": "raw", "score": 0}
+{"t": 132.0, "event": "served_raw", "pot": 5, "dish": "mushroom", "state": "raw", "score": 0}
+{"t": 132.0, "event": "too_few_portions", "why": "6 raw", "score": 0}

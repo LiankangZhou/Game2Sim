@@ -4,7 +4,7 @@ The player runs a restaurant. They put dishes on several stoves and have to take
 
 Only these rules come from the game. The kitchen, its furniture, the pots, and everything on the screen are our own design.
 
-The pages in the table were read in December 2026. They are Chinese, and the numbers were not yet checked in the running game.
+The pages in the table were read in December 2026. They are Chinese. Nothing was checked in the running game for this task.
 
 ## Rules
 
@@ -16,7 +16,7 @@ The pages in the table were read in December 2026. They are Chinese, and the num
 | `warm_portions` | A warm pot stands in the serving window, upright, at rest, and let go of, for 0.5 s | The portions go up | 20 | **source**: [the same guide](https://www.9game.cn/moerzhuangyuan1/5194688.html) | 20 | |
 | `cold_portions`, tested as `cold_dish` | The same with a cold pot | The portions go up by less | 15 | **source**: [the same guide](https://www.9game.cn/moerzhuangyuan1/5194688.html). Sources disagree, see below | 15 | |
 | `raw_dish` | The same with a pot that was not cooked, or left the stove too early | Nothing | A dish has to be cooked before it is sold | **own choice** of the number: no source names one | 0 | The robot could otherwise skip the stoves |
-| `opening_clock` | The clock reaches the opening | The round ends | The player opens when they like, and is open for 2 hours a day, [player's post](https://game.xiaomi.com/viewpoint/1359077112_1636543778404_13) | **own choice** | 400 s | Without an end, a robot could cook one pot at a time, and nothing would ever go cold. The slowest win of the table takes about 300 s, so the clock does not press the plans |
+| `opening_clock` | The clock reaches the opening | The round ends | The player opens when they like, and is open for 2 hours a day, [player's post](https://game.xiaomi.com/viewpoint/1359077112_1636543778404_13) | **own choice** | 320 s | Without an end, a robot could cook one pot at a time, and nothing would ever go cold. At 400 s, our first choice, this still won half of the table by calculation. At 320 s it wins no seed of the table, and the winning plan still has time to spare |
 
 ## Kept, changed, left out
 
@@ -37,7 +37,7 @@ The pages in the table were read in December 2026. They are Chinese, and the num
 - Start of a level: six filled pots on two prep tables, three empty stoves, an empty serving window, and the robot in the aisle. The seed chooses the dish in each pot, which way round the kitchen is, and where the robot starts
 - The level is completed when: all six pots stand in the window with 120 portions, so every dish was warm
 - The level is lost when: all six pots stand in the window with fewer portions
-- Time limit, and whether the game has it or you added it: 400 s, which we added. The level is then lost, and `timed_out` is set
+- Time limit, and whether the game has it or you added it: 320 s, which we added. The level is then lost, and `timed_out` is set
 
 ## Other characters
 
@@ -60,6 +60,6 @@ The table counts only rounds that were played in the game to compare these plans
 
 ## Not found, or sources disagree
 
-- The guide of June 2021 says that a cold dish gives 15 portions in place of 20. A [player's post of the same summer](https://game.xiaomi.com/viewpoint/1371344542_1624527089420_13) says that it loses nothing. We use the guide. With the post, the rule that decides this level would not exist.
+- The guide of June 2021 says that a cold dish gives 15 portions in place of 20. A [player's post of the same summer](https://game.xiaomi.com/viewpoint/1371344542_1624527089420_13) says that it loses nothing. We use the guide. Liankang Zhou has played the game and remembers it as the guide says. This is experience and no measurement, and there is no screenshot. With the post, the rule that decides this level would not exist.
 - No source says whether the keep-warm time starts when cooking starts or when it ends. We start it when cooking ends.
 - No source says what the screen of a stove shows. Here it shows the dish and the seconds since the button was pressed.

@@ -6,7 +6,7 @@ Nothing is taken from the game: no model, picture, sound, name of a character, o
 |---|---|---|---|---|---|
 | `env/tidybot` | The Stanford TidyBot, a base that drives in all directions, with a Kinova Gen3 arm and a Robotiq 2F-85 gripper | Jimmy Wu and others, Kinova, Robotiq, ROS-Industrial, Google DeepMind | [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie), version 75baad4, folder `stanford_tidybot` | Base MIT, arm BSD-3-Clause, gripper BSD-2-Clause, see the three LICENSE files in the folder | Mesh files in one folder, by `pilot/pack_tidybot.py`. Other colors and gloss. The arm carries its own weight, and the drives of the base have limits of 300 N and 120 Nm, where the published file has none. Shapes, weights, joints, the drives of the arm and the gripper, and the friction of its pads are as published |
 | `env/scenery` | Scans of surfaces and things of a kitchen, one line for each below, and our own surfaces `steel`, `iron`, `red_enamel`, `dark_enamel`, `fridge`, and `walnut` | Poly Haven, and ours | [polyhaven.com](https://polyhaven.com/license), and `pilot/make_surfaces.py` | CC0, and ours Apache-2.0 | Packed by `pilot/pack_scenery.py` |
-| `downloads/` | Videos of this task, a win, a loss, and all 64 trials side by side. No trial needs them | Made with `pilot/demo.py` and `pilot/wall.py` | Not uploaded yet | Apache-2.0 | None |
+| `downloads/` | Videos of this task, a win, a loss, and all 64 trials side by side, and the recordings of the 64 trials. No trial needs them | Made with `pilot/demo.py`, `pilot/wall.py`, and `env/record.py` | [Hugging Face, version v1](https://huggingface.co/datasets/Lucas12122002/moles-world-kitchen/tree/v1) | Apache-2.0 | None |
 
 ## The scans in `env/scenery`
 
@@ -33,4 +33,8 @@ All from Poly Haven under CC0. The file names begin with the name of the scan, a
 | [wooden_spoon](https://polyhaven.com/a/wooden_spoon) | Model: spoon | Ronnie Barter |
 | [yellow_onion](https://polyhaven.com/a/yellow_onion) | Model: onion | Kuutti Siitonen |
 
-**How to get them.** Nothing to download. Everything that a trial needs is in this folder.
+**How to get them.** Nothing to download. Everything that a trial needs is in this folder. The videos and the recordings come with
+
+```bash
+hf download Lucas12122002/moles-world-kitchen --repo-type dataset --revision v1 --local-dir tasks/moles-world-kitchen/downloads
+```
