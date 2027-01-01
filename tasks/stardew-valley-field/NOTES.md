@@ -14,7 +14,7 @@ From `python -m pilot.measure grasp`, `day`, and `clock` in this folder.
 |---|---|---|
 | Grip | 70 N per finger, friction 1.0 | A parsnip of 0.25 kg, which is 2.5 N, and the can of 0.93 kg, which is 9.1 N |
 | Grip width | 74 mm with our finger tips | The stem is 30 mm wide, the grip of the can 22 mm |
-| Aim | 96 of 96 delivered with up to 5 mm of error, 35 of 48 with 10 mm, 33 of 48 with 15 mm | The plans aim exactly. Through the tools for a model, 48 of 48 were delivered |
+| Aim | 96 of 96 delivered with up to 5 mm of error, 35 of 48 with 10 mm, 33 of 48 with 15 mm | The plans aim exactly. Through the tools for a model, see "Days through the tools" below |
 | Movement in the hand | 13 mm at the bottom of the crop without an error of aim, 16 mm with 5 mm, over a tour with four stops at 4 m/s2 | The crop tilts by about 6 degrees between the fingers |
 | Watering | A plot gets wet with up to 30 mm of error, measured with a fresh grip on the can | After some pours the can has moved a little in the hand, and 17 to 36 mm of error can then leave a row of the soil dry |
 | Speed | 0.6 m/s, turns at 1.2 rad/s | |
@@ -41,7 +41,8 @@ From `python -m pilot.measure grasp`, `day`, and `clock` in this folder.
 - Commit, and play the table again with `--again`
 - Play the trials on Linux, for example with the workflow Replay in the fork
 - Look through the camera at the hand: it does not show what the gripper holds
-- No model has played through the tools yet
+- One model has played one day through the tools. Play more days before the README says how well a model does
+- `pick` misses a plant when the point lies 2 pixels beside it, and then the robot hides the plant in the picture `farm`. The ripe and the young plants look much alike in that picture
 - Final videos, upload of the recordings, hours, and what the author did in `README.md`
 - Seeds 100 to 115, 200 to 215, and 400 to 415 are used for building. Keep 0 to 15 for the table
 
@@ -55,4 +56,6 @@ From `python -m pilot.measure grasp`, `day`, and `clock` in this folder.
 - **Crops squeezed out of the original finger tips with 5 mm of error, 31 of 48.** They touch on a strip 17 mm wide, and more force made it worse. Flat tips of 24 mm ended it. MuJoCo's `noslip_iterations` changed nothing and is off.
 - **The scarecrow and the hens could be touched and not be seen.** They came from the first look. They are no part of the work, so they are gone. The bucket, the barrel, and the crate could be seen and not be touched, and now they can.
 - **Days through the tools with the can, 5 of 8.** The point was up to 36 mm off, and a row of the soil stayed dry. The tool `water` now measures the raised earth of the plot and aims at its middle. 16 of 16 after that.
+- **`drop` found no bin that stood in front of the robot.** Claude Opus 5.6 played a day from the pictures alone, and the tool refused three times. It looked for the front wall along one line, and the arm hid that line. Our script had always pointed at the same side of the bin, so it never saw this. The tool now looks along several lines, and the script points at any visible place on the floor. In 64 days the tool found the bin every time.
+- **A sold parsnip was told as `shipped_without_harvest`.** The next parsnip moved it in the bin, and the detector counted it again. The gold was right. A sold parsnip is not told a second time now.
 - **The hand came down on a wall of the bin.** A point on the edge of a wall sent it there. The tool `drop` now measures the walls and stays between them.

@@ -59,6 +59,8 @@ class Game:
         elif event == "harvested":
             self.picked.add(facts["crop"])
         elif event == "shipped":
+            if facts["crop"] in self.picked and facts["crop"] not in self.ripe:
+                return  # it is sold already, and another parsnip moved it in the bin
             if facts["crop"] in self.ripe and facts["crop"] in self.picked:
                 self.ripe.remove(facts["crop"])
                 self.score += self.number["parsnip_price"]

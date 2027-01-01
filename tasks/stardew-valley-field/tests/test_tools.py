@@ -51,6 +51,23 @@ class Tools(unittest.TestCase):
         w.face(1, -1.0)
         self.assertIsNone(self.session.walls(1, -1.0))
 
+    def test_the_arm_does_not_hide_the_bin(self):
+        from env.layout import BIN, BIN_BACK
+        w = self.world
+        x, y, _ = w.lay["crops"][w.lay["ripe"][0]]
+        w.go(x, y - .65)
+        w.face(x, y)
+        w.pluck(*self.session.stem(x, y))
+        bx, by = w.lay["bin"]
+        for aside in (-.3, -.2, -.1, 0, .1, .2, .3):
+            w.go(bx - BIN_BACK - .1, by + aside)
+            w.face(bx, by + aside)
+            for off in (-.2, 0, .2):
+                found = self.session.walls(bx + off, by + aside)
+                self.assertIsNotNone(found, (aside, off))
+                for got, true in zip(found, (bx - BIN[0], by - BIN[1], by + BIN[1])):
+                    self.assertAlmostEqual(got, true, delta=.015)
+
     def test_an_answer_gives_nothing_away(self):
         self.assertEqual(set(self.session.call("look")["data"]), {"clock", "seconds_left", "gold", "water", "robot", "over"})
 

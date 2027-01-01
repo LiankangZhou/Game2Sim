@@ -48,8 +48,9 @@ class Rules(unittest.TestCase):
         self.assertEqual(g.score, 0)
         g.happen("harvested", crop=2)
         g.happen("shipped", crop=2)
-        g.happen("shipped", crop=2)
-        self.assertEqual(g.score, 35)
+        told = len(g.events)
+        g.happen("shipped", crop=2)  # another parsnip pushed it out of the detector and back
+        self.assertEqual((g.score, len(g.events)), (35, told))
 
     def test_done_needs_both_kinds_of_work(self):
         g = Game([1], [2])

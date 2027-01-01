@@ -235,12 +235,12 @@ class Session:
         return np.array(found)
 
     def walls(self, x, y):
-        """Measures the bin ahead: where its front wall stands, and its left and right wall."""
-        front = self.rim([(x + a, y) for a in np.arange(-.75, .4, .01)])
+        """Measures the bin ahead: where its front wall stands, and its left and right wall. It looks along several lines, because the arm hides some of them."""
+        front = self.rim([(x + a, y + b) for b in np.arange(-.3, .301, .1) for a in np.arange(-.75, .4, .01)])
         if not len(front):
             return None
         front = float(front[:, 0].min())
-        sides = self.rim([(front + BIN[0], y + a) for a in np.arange(-.85, .851, .01)])
+        sides = self.rim([(front + b, y + a) for b in np.arange(.1, .501, .1) for a in np.arange(-.85, .851, .01)])
         if not len(sides) or abs(np.ptp(sides[:, 1]) - 2 * BIN[1]) > .04:
             return None
         return front, float(sides[:, 1].min()), float(sides[:, 1].max())
