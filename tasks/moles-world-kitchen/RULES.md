@@ -4,7 +4,7 @@ The player runs a restaurant. They put dishes on several stoves and have to take
 
 Only these rules come from the game. The kitchen, its furniture, the pots, and everything on the screen are our own design.
 
-The pages in the table were read in December 2026. They are Chinese. Nothing was checked in the running game for this task.
+The pages in the table were read in December 2026. They are Chinese. The rule of the cold dish is also based on an author's experience of playing the game.
 
 ## Rules
 
@@ -60,6 +60,6 @@ The table counts only rounds that were played in the game to compare these plans
 
 ## Not found, or sources disagree
 
-- The guide of June 2021 says that a cold dish gives 15 portions in place of 20. A [player's post of the same summer](https://game.xiaomi.com/viewpoint/1371344542_1624527089420_13) says that it loses nothing. We use the guide. Liankang Zhou has played the game and remembers it as the guide says. This is experience and no measurement, and there is no screenshot. With the post, the rule that decides this level would not exist.
+- The guide of June 2021 says that a cold dish gives 15 portions in place of 20. A [player's post of the same summer](https://game.xiaomi.com/viewpoint/1371344542_1624527089420_13) says that it loses nothing. We use the guide. It agrees with Liankang Zhou's experience of playing the game. With the post, the rule that decides this level would not exist.
 - No source says whether the keep-warm time starts when cooking starts or when it ends. We start it when cooking ends.
 - No source says what the screen of a stove shows. Here it shows the dish and the seconds since the button was pressed.

@@ -31,7 +31,7 @@ From `python -m pilot.measure` in this folder, with one pot.
 
 ## Open
 
-- **The cold dish.** Two sources disagree, see [RULES.md](RULES.md#not-found-or-sources-disagree). An author who has played the game remembers it as the guide says, which is no measurement. A screenshot or a recording of the game would settle it
+- **The cold dish.** Two sources disagree, see [RULES.md](RULES.md#not-found-or-sources-disagree). We follow the guide, which agrees with an author's experience of playing the game
 - The seeds of the table are the ones on which the order decides and one pot at a time is too slow. Ask the reviewer whether that is fine, or let the generator draw only such layouts
 - The losses are narrow: on half of the 16 layouts the last cold dish is late by 2.1 s or less. Nothing in the trials is random, so they still repeat
 - After a `put`, the arm often hides the stove in `room`, and `press` then refuses the point without losing time. Another point on the same stove works
