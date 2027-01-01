@@ -10,6 +10,6 @@
 {"t": 291.828, "event": "watered", "plot": 5, "score": 0.0}
 {"t": 323.944, "event": "refilled", "score": 0.0}
 {"t": 355.748, "event": "watered", "plot": 7, "score": 0.0}
-{"t": 388.404, "event": "harvested", "crop": 3, "score": 0.0}
-{"t": 413.564, "event": "shipped", "crop": 3, "score": 35.0}
+{"t": 389.268, "event": "harvested", "crop": 3, "score": 0.0}
+{"t": 414.484, "event": "shipped", "crop": 3, "score": 35.0}
 {"t": 420.0, "event": "day_over", "why": "the day ended before the field was done", "score": 35.0}

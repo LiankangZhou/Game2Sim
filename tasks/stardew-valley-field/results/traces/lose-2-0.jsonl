@@ -10,5 +10,5 @@
 {"t": 303.738, "event": "watered", "plot": 6, "score": 0.0}
 {"t": 334.774, "event": "refilled", "score": 0.0}
 {"t": 367.838, "event": "watered", "plot": 7, "score": 0.0}
-{"t": 402.744, "event": "harvested", "crop": 1, "score": 0.0}
+{"t": 403.62, "event": "harvested", "crop": 1, "score": 0.0}
 {"t": 420.0, "event": "day_over", "why": "the day ended before the field was done", "score": 0.0}

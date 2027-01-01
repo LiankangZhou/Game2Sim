@@ -75,9 +75,9 @@ To show that these tools are enough, a script that points at the right places wi
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `win` | 16/16 | 0 | 351.18 | 105 | 100 |
+| Winning plan | `win` | 16/16 | 0 | 353.55 | 105 | 100 |
 | Losing plan | `lose` | 0/16 | 16 | 420 | 15.31 | 71.53 |
-| Losing plan, tested rule off | `lose` | 16/16 | 0 | 512.62 | 105 | 100 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 515 | 105 | 100 |
 | Shortcut | `shortcut` | 0/16 | 16 | 420 | 105 | 33.33 |
 <!-- /results -->
 
