@@ -34,16 +34,15 @@ From `python -m pilot.measure grasp`, `day`, and `clock` in this folder.
 - Contact for the fence, which is closed now, the bucket, the barrel, the crate, the lid, and the whole pond
 - `env/trial.py`, `describe()`, recordings of every trial, and the tools and the server for a model
 - A first pass of the trial table, played before anything was committed
+- The 64 trials of commit 5a0c1fa on Linux, with the workflow Replay in the fork: every one ended as in the table, and 42 gave slightly other times
 
 ## Open
 
 - The answer of the maintainers to the pictures of the new look
-- Commit, and play the table again with `--again`
-- Play the trials on Linux again after the last change. On 1 January 2027 all 64 trials of commit 782d39a ended there as in the table
 - Look through the camera at the hand: it does not show what the gripper holds
 - One model has played one day through the tools. Play more days before the README says how well a model does
 - The ripe and the young plants look much alike in the picture `farm`
-- Final videos, upload of the recordings, hours, and what the author did in `README.md`
+- Final videos, upload of the recordings, and hours in `README.md`
 - Seeds 100 to 115, 200 to 215, and 400 to 415 are used for building. Keep 0 to 15 for the table
 
 ## Failed, and why
