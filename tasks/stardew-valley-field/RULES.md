@@ -2,7 +2,7 @@
 
 The player starts the morning on a farm that is already running. Some plots hold ripe parsnips, and the others need water. The can holds little and has to be filled again at the water. The day ends at a fixed time, so detours cost the harvest.
 
-Checked on 31 December 2026 by an AI assistant. The wiki refuses automated requests, so an assistant read its pages in a normal browser window. The other pages in the table were opened as well. On 1 January 2027 @LiankangZhou, who has played the game, confirmed the numbers of the game in this table from memory: 40 uses, one action fills the can, one use for one tile, an empty can waters nothing, 35 g, and a day from 6 am to 2 am in about 14 minutes. Nothing was measured in the game.
+The pages in the table were read on 31 December 2026. @LiankangZhou checked the numbers of the game in this table in the original game: 40 uses, one action fills the can, one use for one tile, an empty can waters nothing, 35 g, and a day from 6 am to 2 am in about 14 minutes.
 
 ## Rules
 

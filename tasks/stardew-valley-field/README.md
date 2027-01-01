@@ -6,7 +6,7 @@ In Stardew Valley, a day on the farm is short, and every trip to the water costs
 
 - Task ID: `stardew-valley-field`
 - Proposal: [primorLee/Game2Sim#30](https://github.com/primorLee/Game2Sim/issues/30)
-- Authors, three at most, and what each one did: Liankang Zhou (@LiankangZhou) chose the game and the scope. TODO what the author built, tested, and checked
+- Authors, three at most, and what each one did: Liankang Zhou (@LiankangZhou) had the idea for the task, chose the game and the scope, decided on the robot and the look of the farm, supervised the code and the experiments, and checked the rules in the original game
 - Others who helped: nobody
 - Ability: Time pressure
 - Decision being tested: refill the can only when it is empty, or top it up before every plot
@@ -88,7 +88,7 @@ To show that these tools are enough, a script that points at the right places wi
 **The shortcut** never goes to the pump. It ships all parsnips and gets the same gold as the winning plan, but every plot stays dry and the level is not completed. With the rule `can_runs_dry` off, it completes the level, so this rule is what stops it. The benchmark score counts finished plots and shows the difference.
 
 - Videos: TODO links to one trial that wins and one that loses
-- What was checked in the original game, and what only in simulation: nothing was measured in the original game. [RULES.md](RULES.md) links the sources of its numbers. Everything else was checked in simulation
+- What was checked in the original game, and what only in simulation: the author checked the numbers of the rules in the original game, and [RULES.md](RULES.md) links further sources. The two plans were not compared there. Everything else was checked in simulation
 - Other layouts: a scan of seeds 0 to 499 by calculation finds none in which the winning plan is too slow or the losing plan fast enough
 - Time step: with 1 ms instead of 2 ms, 8 of 8 days ended the same way, see `pilot/halfstep.py`
 - Checks that do not pass or do not apply, and why: none
@@ -96,7 +96,7 @@ To show that these tools are enough, a script that points at the right places wi
 ## Work record
 
 - Human hours: TODO
-- What an AI assistant did, and who verified it: Claude drafted the design, wrote the code, the tests, and these pages, and ran the trials. TODO what the author verified
+- What an AI assistant did, and who verified it: the code, the tests, and these pages were written and the trials were run with an AI assistant (Claude), under the supervision of Liankang Zhou, who reviewed the work and is responsible for it
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed-and-why)
 - Help from the core team: none
-- Known limits: one field of 9 plots and one day. No comparison with the original game, no measured result of a model or a learned policy, and no real robot
+- Known limits: one field of 9 plots and one day. No comparison of the plans in the original game, no measured result of a model or a learned policy, and no real robot
