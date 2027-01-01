@@ -35,7 +35,7 @@ From `python -m pilot.measure grasp`, `day`, and `clock` in this folder.
 - Contact for the fence, which is closed now, the bucket, the barrel, the crate, the lid, and the whole pond
 - `env/trial.py`, `describe()`, recordings of every trial, and the tools and the server for a model
 - A first pass of the trial table, played before anything was committed
-- The 64 trials of commit 5a0c1fa on Linux, with the workflow Replay in the fork: every one ended as in the table, and 42 gave slightly other times
+- The 64 trials of commit 589c5a5 on Linux, with the workflow Replay in the fork: every one ended as in the table, and 63 gave slightly other numbers
 - On 1 January 2027 the maintainers said that the look is close to a real farm, and asked for two changes in #30: the ripe root sits in the soil and has to be pulled out, and a young plant has a body. `earth()`, `ground()`, and `young()` in `env/world.py` do this, and `python -m pilot.pull` measures the pull: 29 N at most, for a weight of 2.5 N
 - Ripe plants are larger now and show the pale top of the root, so they can be told from the young ones
 
