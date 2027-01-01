@@ -6,6 +6,7 @@ The arm is a model of a real robot, and the surfaces and plants are scans, see t
 |---|---|---|---|---|---|
 | `env/panda` | The Franka Panda arm with its gripper | Franka Robotics, Google DeepMind | [MuJoCo Menagerie, version fb36886](https://github.com/google-deepmind/mujoco_menagerie/tree/fb36886b3023db08c198264e1e9956ab202c3e3b/franka_emika_panda) | Apache-2.0, see `env/panda/LICENSE` | Drawn meshes packed by `pilot/pack_panda.py`, shapes unchanged. `env/arm.py` puts it on our base, replaces the finger tips, and uses its own motor for each finger |
 | `env/scenery` | Scans of surfaces, plants, and things of a farm, one line for each below | Poly Haven | [polyhaven.com](https://polyhaven.com/license) | CC0 | Packed by `pilot/pack_scenery.py` |
+| `downloads/` | Two videos of this task, a win and a loss. No trial needs them | Made with `pilot/demo.py` | [Hugging Face, version v1](https://huggingface.co/datasets/Lucas12122002/stardew-valley-field/tree/v1) | Apache-2.0 | None |
 
 ## The scans in `env/scenery`
 
@@ -32,4 +33,8 @@ All from Poly Haven under CC0, downloaded on 1 January 2027. The file names begi
 | [wooden_bucket_01](https://polyhaven.com/a/wooden_bucket_01) | Model: Wooden Bucket 01 | James Ray Cock | Shape unchanged. Pictures at 1024 x 1024 |
 | [wooden_crate_01](https://polyhaven.com/a/wooden_crate_01) | Model: Wooden Crate 01 | James Ray Cock | Shape unchanged. Pictures at 1024 x 1024 |
 
-**How to get them.** Nothing to download. Everything is in this folder.
+**How to get them.** Everything that a trial needs is in this folder. The two videos are on Hugging Face:
+
+```bash
+hf download Lucas12122002/stardew-valley-field --repo-type dataset --revision v1 --local-dir tasks/stardew-valley-field/downloads
+```
