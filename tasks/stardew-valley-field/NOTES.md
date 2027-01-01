@@ -42,7 +42,6 @@ From `python -m pilot.measure grasp`, `day`, and `clock` in this folder.
 - Look through the camera at the hand: it does not show what the gripper holds
 - One model has played one day through the tools. Play more days before the README says how well a model does
 - The ripe and the young plants look much alike in the picture `farm`
-- Upload of the recordings, and hours in `README.md`
 - Seeds 100 to 115, 200 to 215, and 400 to 415 are used for building. Keep 0 to 15 for the table
 
 ## Failed, and why

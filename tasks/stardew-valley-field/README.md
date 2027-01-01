@@ -36,7 +36,7 @@ python skills/game2sim/scripts/check_task.py tasks/stardew-valley-field
 
 The second command lets the robot stand still for a day and ends with `not completed` and a score of 0. The third one plays four days again and compares them with the table.
 
-Every day leaves its whole state in `recordings/`, 20 times a second.
+Every day leaves its whole state in `recordings/`, 20 times a second. The [recordings of all 64 trials](https://huggingface.co/datasets/Lucas12122002/stardew-valley-field/tree/v2/recordings) in the table are on Hugging Face.
 
 ### Play it with your own policy
 
@@ -87,7 +87,7 @@ To show that these tools are enough, a script that points at the right places wi
 
 **The shortcut** never goes to the pump. It ships all parsnips and gets the same gold as the winning plan, but every plot stays dry and the level is not completed. With the rule `can_runs_dry` off, it completes the level, so this rule is what stops it. The benchmark score counts finished plots and shows the difference.
 
-- Videos: [a win](https://huggingface.co/datasets/Lucas12122002/stardew-valley-field/resolve/v1/win.mp4) and [a loss](https://huggingface.co/datasets/Lucas12122002/stardew-valley-field/resolve/v1/lose.mp4), both on seed 0
+- Videos: [a win](https://huggingface.co/datasets/Lucas12122002/stardew-valley-field/resolve/v2/win.mp4) and [a loss](https://huggingface.co/datasets/Lucas12122002/stardew-valley-field/resolve/v2/lose.mp4), both on seed 0
 - What was checked in the original game, and what only in simulation: the author checked the numbers of the rules in the original game, and [RULES.md](RULES.md) links further sources. The two plans were not compared there. Everything else was checked in simulation
 - Other layouts: a scan of seeds 0 to 499 by calculation finds none in which the winning plan is too slow or the losing plan fast enough
 - Time step: with 1 ms instead of 2 ms, 8 of 8 days ended the same way, see `pilot/halfstep.py`
@@ -95,7 +95,7 @@ To show that these tools are enough, a script that points at the right places wi
 
 ## Work record
 
-- Human hours: TODO
+- Human hours: about 7, up to 1 January 2027
 - What an AI assistant did, and who verified it: the code, the tests, and these pages were written and the trials were run with an AI assistant (Claude), under the supervision of Liankang Zhou, who reviewed the work and is responsible for it
 - Attempts that failed, and what fixed them: see [NOTES.md](NOTES.md#failed-and-why)
 - Help from the core team: none
