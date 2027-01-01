@@ -107,7 +107,7 @@ def direct(w, states, plan):
             continue
         speed[i] = 8
         if count == 1:
-            speed[i], shot[i] = .5 if s["pressed"] else 4 if job in ("take", "stow") else 2, job  # the filling is short, so it is shown slower
+            speed[i], shot[i] = .5 if s["pressed"] else 4 if job in ("take", "stow") else 1 if job == "pick" else 2, job  # the filling and the pull are short, so they are shown slower
         elif job == "refill" and count == 2 or job == "ship" and s["number"] == last:
             speed[i], shot[i] = 4, job
     if plan == "lose":  # the day runs out
@@ -272,6 +272,7 @@ if __name__ == "__main__":
             p, v, c = rows[k]
             sheet.paste(Image.fromarray(movie.picture(k, p, v, c, movie.cards()[0] if k < 30 else None)).resize((960, 540)), (n % 2 * 960, n // 2 * 540))
         sheet.save(os.environ["SHEET"]); print(len(rows) / FPS, "s", g_ := w.game.completed, w.game.seconds); sys.exit()
+    day_s = w.game.seconds  # the film moves this clock a little, for the drops
     length = film(w, states, paints, plan, seed, "pilot/demo-test.mp4" if seconds else f"pilot/demo-{plan}.mp4", seconds)
     g = w.game
-    print(plan, seed, "completed", g.completed, "timed out", g.timed_out, round(g.seconds, 2), "s", g.score, "g, plots left", sorted(g.dry), "parsnips left", sorted(g.ripe), f"video {length:.1f} s")
+    print(plan, seed, "completed", g.completed, "timed out", g.timed_out, round(day_s, 2), "s", g.score, "g, plots left", sorted(g.dry), "parsnips left", sorted(g.ripe), f"video {length:.1f} s")
