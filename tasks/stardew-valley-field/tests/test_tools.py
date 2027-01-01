@@ -83,12 +83,12 @@ class Tools(unittest.TestCase):
     def test_a_point_beside_a_plant_finds_it(self):
         import random
         import numpy as np
-        from env.world import SOIL, STEM
+        from env.world import SET, STEM
         from pilot.by_tools import pixel
         s = self.session
         for crop in self.world.lay["ripe"]:
             x, y, _ = self.world.lay["crops"][crop]
-            at = pixel(s, random.Random(0), x, y, SOIL + STEM, off=0)
+            at = pixel(s, random.Random(0), x, y, SET + STEM, off=0)
             for dx, dy in ((0, 0), (2, 2), (-2, 2), (2, -2), (-2, -2)):
                 u, v = at["x"] + dx, at["y"] + dy
                 q = s.plant("farm", u, v, s.point("farm", u, v))

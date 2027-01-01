@@ -10,7 +10,7 @@ import numpy as np
 
 from env.layout import ACCEL, BIN, BIN_BACK, FENCE, LANES, SPEED, STAND
 from env.look import clock
-from env.world import SOIL, STEM, DayOver
+from env.world import SET, SOIL, STEM, DayOver
 
 WIDTH, HEIGHT = 1280, 720
 CAMERAS = ("farm", "head", "hand")
@@ -141,9 +141,9 @@ class Session:
         eye, top = self.world.d.camera("hand").xpos.copy(), []
         for dx in np.arange(-.08, .081, .004):
             for dy in np.arange(-.08, .081, .004):
-                v = np.array([x + dx, y + dy, SOIL + STEM + .045]) - eye
+                v = np.array([x + dx, y + dy, SET + STEM + .045]) - eye
                 p, own = self.hit(eye, v / np.linalg.norm(v))
-                if p is not None and not own and p[2] > SOIL + STEM:
+                if p is not None and not own and p[2] > SET + STEM + .02:  # higher than a young plant
                     top.append(p)
         if not top:
             return None
@@ -236,11 +236,11 @@ class Session:
 
     def rim(self, points):
         """What the camera on the mast sees at the height of the upper edge of the bin, looking at these points."""
-        eye, found = self.world.d.camera("head").xpos.copy(), []
+        eye, found, hand = self.world.d.camera("head").xpos.copy(), [], self.world.d.body("hand").xpos[:2]
         for x, y in points:
             v = np.array([x, y, BIN[2] - .02]) - eye
             p, own = self.hit(eye, v / np.linalg.norm(v))
-            if p is not None and not own and abs(p[2] - BIN[2] + .01) < .03:
+            if p is not None and not own and abs(p[2] - BIN[2] + .01) < .03 and math.dist(p[:2], hand) > .12:  # what hangs below the gripper is not the bin
                 found.append(p[:2])
         return np.array(found)
 

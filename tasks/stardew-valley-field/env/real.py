@@ -188,10 +188,11 @@ def bed(x, y):
 
 
 def mound(x, y, ripe=False):
-    """Turned earth over one plot, a little larger than the block that the simulation knows. Around a ripe root it is heaped up."""
+    """Turned earth over one plot, a little larger than the block that the simulation knows. A ripe root shows its shoulder, and the hole under it is seen once it is gone."""
     far = np.maximum(np.abs(x), np.abs(y)) + .022 * NOISE(x + 9, y, .07)
     top = .046 * np.clip((.225 - far) / .055, -.55, 1) + .014 * clods(x + 4, y + 2) * np.clip((.29 - far) / .06, 0, 1)
-    return top + (.036 * np.exp(-(np.hypot(x, y) / .085) ** 4) if ripe else .004 * np.cos(2 * math.pi * y / .075))
+    far = np.hypot(x, y)
+    return top - .022 * np.exp(-(far / .07) ** 4) - .07 * np.exp(-(far / .031) ** 6) if ripe else top + .004 * np.cos(2 * math.pi * y / .075)
 
 
 def sprite(seed, count=9, out=.115, up=.10, start=.125, thick=.0036):
@@ -235,13 +236,13 @@ def leaf(base, way, long, rng):
 
 def parsnip():
     """Root, stem, and leaves, in the frame of a crop. The stem has the width that the fingers find."""
-    z = np.array([-.002, .002, .010, .02, .032, .044, .054, .061, .066, .070])
-    r = np.array([.004, .012, .019, .0245, .029, .033, .035, .034, .027, .016])
+    z = np.array([-.066, -.060, -.045, -.03, -.01, .01, .03, .044, .054, .061, .066, .070])
+    r = np.array([.002, .0095, .0145, .0178, .0222, .0265, .0309, .0338, .035, .034, .027, .016])
     root = tube([(0, 0, a) for a in z], r, 28, 1)
     a = np.arctan2(root[0][:, 1], root[0][:, 0])
     root = (root[0], root[1], np.stack([a / math.pi, root[0][:, 2] * 12], 1), root[3])
     stem = [tube(bend([(.007 * math.cos(b), .007 * math.sin(b), .066), (.0105 * math.cos(b + .2), .0105 * math.sin(b + .2), .11), (.0085 * math.cos(b + .3), .0085 * math.sin(b + .3), .152)], 5), .0052, 10, 8) for b in np.arange(7) * .9]
-    stalks, leaves = sprite(3)
+    stalks, leaves = sprite(3, 12, .165, .135)
     return root, join([*stem, stalks]), leaves
 
 
@@ -401,10 +402,6 @@ class Farm:
             kinds = scans(name)
             for x, y in rows[rng.choice(len(rows), count, False)]:
                 self.add(name, put(kinds[rng.integers(len(kinds))], (x, y, -.004), spin(z=rng.uniform(0, 6.3)), rng.uniform(small, big)))
-        for i in self.lay["dry"]:  # young plants, which need water
-            stalks, leaves = sprite(20 + i, 6, .075, .075, .05, .0022)
-            self.add("stalk", put(stalks, (*self.lay["plots"][i], .022)))
-            self.add("shrub_03", put(leaves, (*self.lay["plots"][i], .022)))
         for name, places in (("shrub_03", [(px - 1.9, py + 1.35, 1.5), (px - 2.0, py - 1.2, 1.3), (px - 1.75, py + 1.6, 1.2), (-4.9, 4.1, 1.5), (-4.6, 4.2, 1.2)]), ("shrub_04", [(-5.0, 3.4, 1.0), (px - 1.95, py + .4, 1.1), (-3.9, 4.9, 1.3), (-1.75, 5.6, 1.2), (2.95, 5.5, 1.1)])):
             kinds = scans(name)
             for x, y, size in places:
@@ -552,6 +549,14 @@ def crop_parts():
     assets = "".join(f'<mesh name="crop_{k}" file="crop_{k}.msh" inertia="shell"/>' for k in shapes) + materials(("shrub_03",), False)
     assets += '<texture name="root" type="2d" builtin="flat" width="256" height="256"/><material name="root" roughness=".62"><layer role="rgb" texture="root"/></material><material name="stalk" rgba=".42 .56 .24 1" roughness=".5"/>'
     return assets, "".join(f'<geom type="mesh" mesh="crop_{k}" material="{m}" contype="0" conaffinity="0" group="2" mass="0"/>' for k, m in look.items()), files
+
+
+@functools.cache
+def young_parts(i):
+    """A young plant, as in crop_parts(). It belongs into the simulated world, because it bends."""
+    shapes = {f"young{i}_{k}": put(p, (0, 0, -.018)) for k, p in zip(("stalk", "leaves"), sprite(20 + i, 5, .06, .06, .05, .002))}
+    return ("".join(f'<mesh name="{k}" file="{k}.msh" inertia="shell"/>' for k in shapes),
+            "".join(f'<geom type="mesh" mesh="{k}" material="{"stalk" if "stalk" in k else "shrub_03"}" contype="0" conaffinity="0" group="2" mass="0"/>' for k in shapes), {f"{k}.msh": pack(p) for k, p in shapes.items()})
 
 
 @functools.cache

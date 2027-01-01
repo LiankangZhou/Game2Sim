@@ -64,7 +64,7 @@ def parts(look, camera, pad):
 
 def meshes(xml):
     """The mesh files named in a scene, as bytes, so that a path with any letters works."""
-    return {name: (FILES / name).read_bytes() for name in set(re.findall(r'file="([\w.]+)"', xml)) if not name.startswith(("crop_", "can_"))}
+    return {name: (FILES / name).read_bytes() for name in set(re.findall(r'file="([\w.]+)"', xml)) if not name.startswith(("crop_", "can_", "young"))}
 
 
 def actuators():

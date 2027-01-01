@@ -4,6 +4,7 @@ Only this file imports the simulator. Everything moves by force and contact: not
 hand, and no object is moved by the script after the reset.
 """
 
+import functools
 import math
 import random
 
@@ -20,14 +21,21 @@ from env.rules import Game
 STEP, CONTROL = 0.002, 5  # s, physics steps per control step
 DT = STEP * CONTROL
 SOIL = 0.04  # m, top of the soil
-STEM = 0.105  # m, height of the middle of the stem above the bottom of a crop
+SET = -0.01  # m, height of the frame of a crop while it grows. Its shoulder is .06 higher, and its tip .06 lower
+STEM = 0.105  # m, height of the middle of the stem above the frame of a crop
+ROOT = ((-.06, .011), (.05, .035), (.06, .028))  # m, height in the frame of a crop, and radius there
+HOLE, DEEP = 0.075, 0.13  # m, half the width of the loose earth around a root, and its depth below the ground
+PRESS, GIVE = 20.0, 0.02  # N with which each of four clods presses on a root, and m until this is gone
 CARRY = 0.62  # m, height of the finger pads while driving
 TUCK = 0.45  # m, how far the hand is in front of the middle of the base while driving
 REACH = 0.76  # m, the same when it reaches out as far as it may
 OPEN = 0.04  # m, each finger
 FORCE = 70  # N, each finger
-GRIP = STEM + 0.013  # m above the bottom of a crop. Lower, and the top of the stem hits the palm
+GRIP = STEM + 0.013  # m above the frame of a crop. Lower, and the top of the stem hits the palm
 FRICTION = 1.0  # of the finger pads
+EARTH = 0.6  # friction of earth on a root
+STIFF = ".9999 .9999 .001"  # of the contact between earth and root. With the usual softness, a root creeps out of the soil by itself
+PULL = 0.15  # m/s, while a root comes out of the soil
 OVER_BIN = 0.72  # m, height of the finger pads on the way over the wall of the bin
 PRESS_TOP = 0.50  # m, top of the pump button
 CAN_GRIP = 0.235  # m, height of the middle of the wooden grip above the bottom of the can
@@ -62,16 +70,57 @@ def bounds(lay):
                    for k, (name, kind, size, pos, more) in enumerate(shapes))
 
 
+def ground(lay):
+    """The ground with a hole under every ripe plot, as boxes, because nothing can be set into a plane."""
+    holes, out, below = [lay["plots"][i] for i in lay["ripe"]], [], -6.0
+
+    def slab(x0, x1, y0, y1):
+        out.append(f'<geom name="ground{len(out)}" type="box" size="{(x1 - x0) / 2:.4f} {(y1 - y0) / 2:.4f} {DEEP / 2}" pos="{(x0 + x1) / 2:.4f} {(y0 + y1) / 2:.4f} {-DEEP / 2}" rgba=".55 .72 .42 1"/>')
+
+    for y in sorted({y for _, y in holes}):
+        slab(-6, 6, below, y - HOLE)
+        left = -6.0
+        for x in sorted(hx for hx, hy in holes if hy == y):
+            slab(left, x - HOLE, y - HOLE, y + HOLE)
+            left = x + HOLE
+        slab(left, 6, y - HOLE, y + HOLE)
+        below = y + HOLE
+    slab(-6, 6, below, 6)
+    return f'<geom name="floor" type="plane" size="6 6 .1" pos="0 0 {-DEEP}" rgba=".42 .28 .17 1"/>' + "".join(out)
+
+
+def earth(i, x, y, yaw):
+    """Four clods around the root of a crop. Springs press them on it, so friction holds it, and it has to be pulled out."""
+    (z0, r0), (z1, r1), _ = ROOT
+    lean, mid = math.atan((r1 - r0) / (z1 - z0)), (z0 + z1) / 2
+    out = ""
+    for k in range(4):
+        a = yaw + k * math.pi / 2
+        out += f'''<body name="clod{i}{k}" pos="{x} {y} {SET + mid}" euler="0 0 {a}"><joint type="slide" axis="-1 0 0" range="-.01 {GIVE}" limited="true" stiffness="{PRESS / GIVE}" springref="{GIVE}" damping="40"/>
+          <geom name="clod{i}{k}" type="box" size=".015 .026 {(z1 - z0) / 2}" pos="{(r0 + r1) / 2 + .015 / math.cos(lean)} 0 0" euler="0 {lean} 0" mass=".3" priority="1" solimp="{STIFF}" friction="{EARTH} .005 .0001" rgba=".36 .24 .15 1"/></body>'''
+    return out
+
+
+def young(i, x, y, look):
+    """A young plant. It stands in the soil, bends when something pushes it, and comes up again."""
+    leaves = "".join(f'<geom type="capsule" size=".005" fromto="0 0 .03 {.045 * math.cos(a)} {.045 * math.sin(a)} .055" mass=".003" rgba=".35 .7 .3 1" group="1"/>' for a in (k * math.pi / 3 for k in range(6)))
+    return f'''<body name="young{i}" pos="{x} {y} {SOIL}"><joint type="hinge" axis="1 0 0" stiffness=".25" damping=".006" range="-1.3 1.3" limited="true"/><joint type="hinge" axis="0 1 0" stiffness=".25" damping=".006" range="-1.3 1.3" limited="true"/>
+      <geom type="capsule" size=".006" fromto="0 0 .008 0 0 .035" mass=".012" rgba=".35 .7 .3 1" group="1"/>{leaves}{real.young_parts(i)[1] if look else ""}</body>'''
+
+
 def xml(lay, look=False):
     """`look` adds what is only seen, see env/look.py and env/real.py."""
     out = [bounds(lay), ""]
     for i, (x, y) in enumerate(lay["plots"]):
-        out.append(f'<geom name="soil{i}" type="box" size=".15 .15 {SOIL/2}" pos="{x} {y} {SOIL/2}" rgba=".42 .28 .17 1"/>')
-        if i in lay["dry"] and not look:
-            out.append(f'<geom type="ellipsoid" size=".035 .035 .05" pos="{x} {y} {SOIL+.03}" rgba=".35 .7 .3 1" contype="0" conaffinity="0" group="2"/>')
+        if i in lay["dry"]:
+            out.append(f'<geom name="soil{i}" type="box" size=".15 .15 {SOIL/2}" pos="{x} {y} {SOIL/2}" rgba=".42 .28 .17 1"/>' + young(i, x, y, look))
+            continue
+        rim = (.15 - HOLE) / 2
+        for k, (dx, dy, wide, long) in enumerate(((HOLE + rim, 0, rim, .15), (-HOLE - rim, 0, rim, .15), (0, HOLE + rim, HOLE, rim), (0, -HOLE - rim, HOLE, rim))):
+            out.append(f'<geom name="soil{i}{"abcd"[k]}" type="box" size="{wide} {long} {SOIL/2}" pos="{x + dx} {y + dy} {SOIL/2}" rgba=".42 .28 .17 1"/>')
     for i, (x, y, yaw) in lay["crops"].items():
-        out.append(f'''<body name="crop{i}" pos="{x} {y} {SOIL}" euler="0 0 {yaw}"><freejoint/>
-          <geom type="cylinder" size=".035 .03" pos="0 0 .03" mass=".2" rgba=".95 .88 .68 1"/>
+        out.append(earth(i, x, y, yaw) + f'''<body name="crop{i}" pos="{x} {y} {SET}" euler="0 0 {yaw}"><freejoint/>
+          <geom type="mesh" mesh="taper" mass=".2" friction="{EARTH} .005 .0001" rgba=".95 .88 .68 1"/>
           <geom type="box" size=".015 .015 .045" pos="0 0 {STEM}" mass=".05" rgba=".3 .65 .25 1"/>{real.crop_parts()[1] if look else ""}</body>''')
     hx, hy = arm.MOUNT[0] + HOLDER[0] * math.cos(HOLDER[1]), HOLDER[0] * math.sin(HOLDER[1])
     steel = 'rgba=".62 .64 .67 1"'
@@ -101,13 +150,16 @@ def xml(lay, look=False):
       <body name="button" pos="{px} {py} {PRESS_TOP-.01}"><joint name="button" type="slide" axis="0 0 -1" range="0 .04" limited="true" stiffness="250" damping="8"/>
       <geom type="box" size=".05 .05 .01" mass=".1" rgba=".85 .2 .2 1"/><geom type="cylinder" size=".018 .06" pos="0 0 -.06" rgba=".62 .64 .67 1" contype="0" conaffinity="0" group="2" mass="0"/>{looks.button() if look else ""}</body>''')
     sx, sy = lay["start"]
+    sides = 16  # with a flat side for each clod
+    taper = " ".join(f"{r / math.cos(math.pi / sides) * math.cos(a):.5f} {r / math.cos(math.pi / sides) * math.sin(a):.5f} {z:.5f}" for z, r in ROOT for a in (2 * math.pi * (k + .5) / sides for k in range(sides)))
+    alone = "".join(f'<exclude body1="world" body2="clod{i}{k}"/>' + "".join(f'<exclude body1="clod{i}{k}" body2="clod{i}{n}"/>' for n in range(k)) for i in lay["ripe"] for k in range(4))
     defaults, assets, panda = arm.parts(look, '<camera name="hand" pos=".075 0 .02" xyaxes="0 1 0 .982 0 -.186" fovy="70"/>',
                                         f'solref="0.004 1" priority="1" friction="{FRICTION} .05 .001" rgba=".15 .15 .15 1"')
     return f'''<mujoco><compiler angle="radian"/><option timestep="{STEP}" cone="elliptic" impratio="10" integrator="implicitfast"/>
     <visual><global offwidth="1280" offheight="720"/><headlight ambient=".45 .45 .45" diffuse=".1 .1 .1" specular="0 0 0"/><quality shadowsize="8192"/></visual>
     <default>{defaults}</default><statistic center="0 1.5 .5" extent="7"/>
-    <asset><texture name="sky" type="skybox" builtin="gradient" rgb1=".6 .8 1" rgb2=".95 .97 1" width="64" height="64"/>{looks.assets() + real.crop_parts()[0] + real.can_parts()[0] if look else ""}{assets}</asset>
-    <worldbody><light name="sun" pos="0 0 6" dir="0 0 -1" directional="true" diffuse=".5 .5 .5" specular="0 0 0"/><geom name="floor" type="plane" size="6 6 .1" rgba=".55 .72 .42 1"/>
+    <asset><texture name="sky" type="skybox" builtin="gradient" rgb1=".6 .8 1" rgb2=".95 .97 1" width="64" height="64"/><mesh name="taper" vertex="{taper}"/>{looks.assets() + real.crop_parts()[0] + real.can_parts()[0] + "".join(real.young_parts(i)[0] for i in lay["dry"]) if look else ""}{assets}</asset>
+    <worldbody><light name="sun" pos="0 0 6" dir="0 0 -1" directional="true" diffuse=".5 .5 .5" specular="0 0 0"/>{ground(lay)}
     {"".join(out)}
     <camera name="farm" pos="0 -6.8 6.6" xyaxes="1 0 0 0 .602 .799" fovy="37"/>
     <body name="base" pos="{sx} {sy} 0">
@@ -122,7 +174,7 @@ def xml(lay, look=False):
       {looks.robot((hx, hy, HOLDER[2]), MAST) if look else ""}
       {panda}
     </body></worldbody>
-    <contact><exclude body1="link0" body2="link1"/></contact>
+    <contact><exclude body1="link0" body2="link1"/>{alone}</contact>
     <equality><joint joint1="finger_joint1" joint2="finger_joint2" solimp="0.95 0.99 0.001" solref="0.005 1"/></equality>
     <actuator>
       <position name="x" joint="x" kp="20000" kv="2400" forcerange="-300 300"/><position name="y" joint="y" kp="20000" kv="2400" forcerange="-300 300"/>
@@ -136,7 +188,7 @@ class World:
     def __init__(self, seed, off=(), day_seconds=None, aim_error=0.0, limit=900.0, on_frame=None, look=False):
         self.lay = layout(seed)
         scene = xml(self.lay, look)
-        self.m = mujoco.MjModel.from_xml_string(scene, arm.meshes(scene) | (real.crop_parts()[2] | real.can_parts()[2] if look else {}))
+        self.m = mujoco.MjModel.from_xml_string(scene, arm.meshes(scene) | (functools.reduce(dict.__or__, (real.young_parts(i)[2] for i in self.lay["dry"]), real.crop_parts()[2] | real.can_parts()[2]) if look else {}))
         if look:
             real.fill(self.m)
         self.d = mujoco.MjData(self.m)
@@ -146,7 +198,7 @@ class World:
         self.q = {n: self.m.joint(n).qposadr[0] for n in ("x", "y", "yaw", "button", *arm.JOINTS, "finger_joint1", "finger_joint2")}
         self.pads = {self.m.geom(side).id: side for side in ("left", "right")}
         self.fingers = {self.m.body(f"{side}_finger").id for side in ("left", "right")}
-        self.soil = {self.m.geom(f"soil{i}").id: i for i in range(9)}
+        self.soil = {g: int(name[4]) for g in range(self.m.ngeom) if (name := self.m.geom(g).name).startswith(("soil", "clod"))}
         self.crop = {i: self.m.body(f"crop{i}").id for i in self.lay["ripe"]}
         self.of_body = {b: i for i, b in self.crop.items()}
         self.robot = {b for b in range(self.m.nbody) if self.m.body_rootid[b] == self.m.body("base").id}
@@ -240,7 +292,7 @@ class World:
             t = (v[2] + math.sqrt(v[2] ** 2 + 2 * 9.81 * max(eye[2] - SOIL, 0))) / 9.81  # s until it is at the height of the soil
             way = np.array([v[0] * t, v[1] * t, SOIL - .002 - eye[2]])
             way /= np.linalg.norm(way)
-            far = mujoco.mj_ray(self.m, self.d, eye, way, np.array([1, 1, 0, 1, 1, 1], dtype=np.uint8), 1, self.can, hit)
+            far = mujoco.mj_ray(self.m, self.d, eye, way, np.array([1, 0, 0, 1, 1, 1], dtype=np.uint8), 1, self.can, hit)  # water runs off a young plant onto its soil
             if far < 0 or hit[0] not in self.soil:
                 continue
             i = self.soil[int(hit[0])]
@@ -384,8 +436,9 @@ class World:
         quarter = math.pi / 2
         self.ref["wrist"] = (angle - self.ref["yaw"] + quarter / 2) % quarter - quarter / 2
         self.glide({"far": min(max(out, TUCK), REACH)}, 0.3, 0.8)
-        self.hand(SOIL + GRIP)
+        self.hand(SET + GRIP)
         self.grip(True)
+        self.glide({"high": SET + GRIP - ROOT[0][0] + SOIL + .02}, PULL, .5)
         self.hand(CARRY)
         self.glide({"far": TUCK}, 0.3, 0.8)
         self.ref["wrist"] = 0.0
@@ -398,7 +451,7 @@ class World:
         near = (self.lay["bin"][0] if middle is None else middle) - BIN_STAND - self.at()[0]
         self.glide({"x": self.ref["x"] + near}, SPEED, ACCEL)
         self.glide({"far": min(max(out - near, TUCK), REACH)}, 0.3, 0.8)
-        self.hand(BIN[3] + GRIP + 0.01)
+        self.hand(BIN[3] - ROOT[0][0] + GRIP + 0.01)
         self.grip(False)
         self.hand(OVER_BIN)
         self.glide({"far": TUCK}, 0.3, 0.8)

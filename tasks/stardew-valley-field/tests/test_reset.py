@@ -23,6 +23,48 @@ class Reset(unittest.TestCase):
             for now, before in zip(w.d.body(body).xpos, w.start[i]):
                 self.assertAlmostEqual(now, before, delta=0.002)
 
+    def test_a_ripe_root_has_to_be_pulled_out(self):
+        from env.world import World
+        for pull, comes in ((15, False), (45, True)):  # N upward on the stem, against a weight of 2.5 N
+            w = World(3)
+            crop = w.lay["ripe"][0]
+            body = w.d.body(w.crop[crop])
+            body.xfrc_applied[2] = pull
+            w.wait(0.4)
+            self.assertEqual(body.xpos[2] - w.start[crop][2] > .05, comes, pull)
+
+    def test_a_parsnip_counts_as_harvested_only_out_of_the_soil(self):
+        from env.world import GRIP, SET, STAND, World
+        w = World(3)
+        crop = w.lay["ripe"][0]
+        x, y, yaw = w.lay["crops"][crop]
+        px, py = w.lay["plots"][crop]
+        w.go(px, py - STAND)
+        w.glide({"far": w.face(x, y), "wrist": (yaw - w.ref["yaw"] + .785) % 1.571 - .785}, 0.3, 0.8)
+        w.hand(SET + GRIP)
+        w.grip(True)
+        w.wait(0.5)
+        self.assertEqual(w.game.events, [])
+        w.hand(0.4)
+        self.assertEqual([e["event"] for e in w.game.events], ["harvested"])
+
+    def test_a_young_plant_bends_and_comes_up_again(self):
+        from env.world import SOIL, World
+        w = World(3)
+        plot = w.lay["dry"][0]
+        x, y = w.lay["plots"][plot]
+        w.go(x, y - .65)
+        w.ref["fingers"] = 0.0
+        w.glide({"far": w.face(x, y) - .12}, .3, .8)
+        plant, up = w.d.body(f"young{plot}"), []
+        w.hand(SOIL + .06)
+        for far in (.10, -.12):  # forward against the plant, and back
+            w.glide({"far": w.ref["far"] + far}, .1, .5)
+            up.append(plant.xmat[8])
+        w.wait(1)
+        self.assertLess(up[0], .97)  # cosine of the lean
+        self.assertGreater(plant.xmat[8], .999)
+
     def test_the_can_goes_into_the_hand_and_back_onto_its_holder(self):
         from env.world import HOLDER, World
         w = World(3)

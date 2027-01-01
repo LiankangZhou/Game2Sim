@@ -51,7 +51,7 @@ def moving(far, speed, accel):
 
 
 # s of work at the pump per filling, and of all other work in a day, fitted to 32 days on seeds 100 to 115 with an error of 0.5 s at most
-PUMP_S, REST_S = 17.1, 119.63
+PUMP_S, REST_S = 17.1, 121.99
 
 
 def stops(lay, refill_always=False):

@@ -14,12 +14,13 @@ From `python -m pilot.measure grasp`, `day`, and `clock` in this folder.
 |---|---|---|
 | Grip | 70 N per finger, friction 1.0 | A parsnip of 0.25 kg, which is 2.5 N, and the can of 0.93 kg, which is 9.1 N |
 | Grip width | 74 mm with our finger tips | The stem is 30 mm wide, the grip of the can 22 mm |
-| Aim | 96 of 96 delivered with up to 5 mm of error, 35 of 48 with 10 mm, 33 of 48 with 15 mm | The plans aim exactly. Through the tools for a model, see "Days through the tools" below |
+| Aim | 96 of 96 delivered with up to 5 mm of error, 34 of 48 with 10 mm, 31 of 48 with 15 mm | The plans aim exactly. Through the tools for a model, see "Days through the tools" below |
 | Movement in the hand | 13 mm at the bottom of the crop without an error of aim, 16 mm with 5 mm, over a tour with four stops at 4 m/s2 | The crop tilts by about 6 degrees between the fingers |
 | Watering | A plot gets wet with up to 30 mm of error, measured with a fresh grip on the can | After some pours the can has moved a little in the hand, and 17 to 36 mm of error can then leave a row of the soil dry |
 | Speed | 0.6 m/s, turns at 1.2 rad/s | |
-| Winning day | 341 to 367 s on seeds 100 to 115, 321 to 363 s on 200 to 215, 329 to 369 s on 400 to 415 | |
-| Losing day, no clock | 500 to 545 s on seeds 100 to 115, 474 to 525 s on 200 to 215, 486 to 534 s on 400 to 415 | The day lasts 420 s |
+| Pull | 29 N at most, and 2.5 N once the root is in the air | |
+| Winning day | 344 to 369 s on seeds 100 to 115, 323 to 365 s on 200 to 215, 331 to 372 s on 400 to 415 | |
+| Losing day, no clock | 502 to 548 s on seeds 100 to 115, 476 to 527 s on 200 to 215, 488 to 536 s on 400 to 415 | The day lasts 420 s |
 
 ## Done
 
@@ -35,17 +36,19 @@ From `python -m pilot.measure grasp`, `day`, and `clock` in this folder.
 - `env/trial.py`, `describe()`, recordings of every trial, and the tools and the server for a model
 - A first pass of the trial table, played before anything was committed
 - The 64 trials of commit 5a0c1fa on Linux, with the workflow Replay in the fork: every one ended as in the table, and 42 gave slightly other times
+- On 1 January 2027 the maintainers said that the look is close to a real farm, and asked for two changes in #30: the ripe root sits in the soil and has to be pulled out, and a young plant has a body. `earth()`, `ground()`, and `young()` in `env/world.py` do this, and `python -m pilot.pull` measures the pull: 29 N at most, for a weight of 2.5 N
+- Ripe plants are larger now and show the pale top of the root, so they can be told from the young ones
 
 ## Open
 
-- The answer of the maintainers to the pictures of the new look
 - Look through the camera at the hand: it does not show what the gripper holds
 - One model has played one day through the tools. Play more days before the README says how well a model does
-- The ripe and the young plants look much alike in the picture `farm`
 - Seeds 100 to 115, 200 to 215, and 400 to 415 are used for building. Keep 0 to 15 for the table
 
 ## Failed, and why
 
+- **The roots crept out of the soil by themselves, 14 mm in 70 s.** The clods press on a cone, and a contact of the usual softness slips a little all the time. Stiffer contacts between earth and root, `STIFF` in `env/world.py`, hold it within 0.03 mm in a minute.
+- **`drop` took the root in the gripper for the front wall of the bin.** The longer root hangs as high as the rim. The tool now leaves out what is below the gripper.
 - **The crop was thrown away by the gripper, 0 of 48.** The wrist had an inertia of 0.0006 kg m2 and a damping of 3, so the explicit integrator made it swing between -15 and 15 Nm in every step. Armature on the small joints and `implicitfast` ended it.
 - **The arm did not move at all.** The beam collided with the mast it slides on. This pair is excluded now.
 - **Crops lost on the way to the bin.** The route crossed the plots when the bin stood level with a row. The route now uses the lane on the side of the bin.

@@ -33,7 +33,7 @@ def floor(s, rng, bx, by, used):
 
 
 def day(seed):
-    from env.world import PRESS_TOP, SOIL, STEM, World
+    from env.world import PRESS_TOP, SET, SOIL, STEM, World
     w = World(seed)
     s, rng, lay = Session(w, pictures=False), random.Random(seed), w.lay
     told = []
@@ -52,7 +52,7 @@ def day(seed):
     used = []
     for crop in lay["ripe"]:
         for _ in range(3):
-            if "finds nothing" not in use("pick", *lay["crops"][crop][:2], SOIL + STEM):
+            if "finds nothing" not in use("pick", *lay["crops"][crop][:2], SET + STEM):
                 break
         use("drop", *floor(s, rng, *lay["bin"], used))
     for _ in range(3):
