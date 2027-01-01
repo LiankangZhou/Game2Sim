@@ -1,0 +1,13 @@
+{"t": 25.688, "event": "sprayed_empty", "plot": 0, "score": 0.0}
+{"t": 42.508, "event": "sprayed_empty", "plot": 1, "score": 0.0}
+{"t": 59.378, "event": "sprayed_empty", "plot": 2, "score": 0.0}
+{"t": 83.438, "event": "sprayed_empty", "plot": 4, "score": 0.0}
+{"t": 100.158, "event": "sprayed_empty", "plot": 5, "score": 0.0}
+{"t": 124.398, "event": "sprayed_empty", "plot": 7, "score": 0.0}
+{"t": 156.844, "event": "harvested", "crop": 3, "score": 0.0}
+{"t": 182.004, "event": "shipped", "crop": 3, "score": 35.0}
+{"t": 204.642, "event": "harvested", "crop": 6, "score": 35.0}
+{"t": 227.674, "event": "shipped", "crop": 6, "score": 70.0}
+{"t": 245.934, "event": "harvested", "crop": 8, "score": 70.0}
+{"t": 264.554, "event": "shipped", "crop": 8, "score": 105.0}
+{"t": 420.0, "event": "day_over", "why": "the day ended before the field was done", "score": 105.0}
