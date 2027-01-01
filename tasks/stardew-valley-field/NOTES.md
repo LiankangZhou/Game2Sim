@@ -42,7 +42,7 @@ From `python -m pilot.measure grasp`, `day`, and `clock` in this folder.
 - Play the trials on Linux again after the last change. On 1 January 2027 all 64 trials of commit 782d39a ended there as in the table
 - Look through the camera at the hand: it does not show what the gripper holds
 - One model has played one day through the tools. Play more days before the README says how well a model does
-- `pick` misses a plant when the point lies 2 pixels beside it, and then the robot hides the plant in the picture `farm`. The ripe and the young plants look much alike in that picture
+- The ripe and the young plants look much alike in the picture `farm`
 - Final videos, upload of the recordings, hours, and what the author did in `README.md`
 - Seeds 100 to 115, 200 to 215, and 400 to 415 are used for building. Keep 0 to 15 for the table
 
@@ -57,5 +57,6 @@ From `python -m pilot.measure grasp`, `day`, and `clock` in this folder.
 - **The scarecrow and the hens could be touched and not be seen.** They came from the first look. They are no part of the work, so they are gone. The bucket, the barrel, and the crate could be seen and not be touched, and now they can.
 - **Days through the tools with the can, 5 of 8.** The point was up to 36 mm off, and a row of the soil stayed dry. The tool `water` now measures the raised earth of the plot and aims at its middle. 16 of 16 after that.
 - **`drop` found no bin that stood in front of the robot.** Claude Opus 5.6 played a day from the pictures alone, and the tool refused three times. It looked for the front wall along one line, and the arm hid that line. Our script had always pointed at the same side of the bin, so it never saw this. The tool now looks along several lines, and the script points at any visible place on the floor. In 64 days the tool found the bin every time.
+- **`pick` missed plants, 59 of 64 days.** A plant is a few pixels wide, and a point 2 pixels beside it showed the ground behind it. Then the robot hid the plant in the picture `farm`. The tool now takes the nearest plant up to 4 pixels from the point. 64 of 64 after that.
 - **A sold parsnip was told as `shipped_without_harvest`.** The next parsnip moved it in the bin, and the detector counted it again. The gold was right. A sold parsnip is not told a second time now.
 - **The hand came down on a wall of the bin.** A point on the edge of a wall sent it there. The tool `drop` now measures the walls and stays between them.

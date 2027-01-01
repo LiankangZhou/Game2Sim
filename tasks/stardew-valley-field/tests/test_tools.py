@@ -80,6 +80,22 @@ class Tools(unittest.TestCase):
         told = self.session.call("water", pixel(self.session, random.Random(0), x, y, SOIL))
         self.assertEqual((told["text"], self.world.game.events[-1]["event"]), ("Done.", "sprayed_empty"))
 
+    def test_a_point_beside_a_plant_finds_it(self):
+        import random
+        import numpy as np
+        from env.world import SOIL, STEM
+        from pilot.by_tools import pixel
+        s = self.session
+        for crop in self.world.lay["ripe"]:
+            x, y, _ = self.world.lay["crops"][crop]
+            at = pixel(s, random.Random(0), x, y, SOIL + STEM, off=0)
+            for dx, dy in ((0, 0), (2, 2), (-2, 2), (2, -2), (-2, -2)):
+                u, v = at["x"] + dx, at["y"] + dy
+                q = s.plant("farm", u, v, s.point("farm", u, v))
+                self.assertLess(float(np.hypot(q[0] - x, q[1] - y)), .05, (crop, dx, dy))
+            far = s.point("farm", at["x"] + 20, at["y"])
+            self.assertIs(s.plant("farm", at["x"] + 20, at["y"], far), far)
+
     def test_the_stem_is_found_from_above(self):
         w = self.world
         crop = w.lay["ripe"][0]

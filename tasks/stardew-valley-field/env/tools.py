@@ -126,6 +126,16 @@ class Session:
                 p = (low + high) / 2
         return float(p[0]), float(p[1])
 
+    def plant(self, picture, x, y, p):
+        """A plant is only a few pixels wide. If the point shows the ground, this returns the nearest thing up to 4 pixels away that stands on it, and the point itself if there is none."""
+        if p[2] > SOIL + .02:
+            return p
+        for dx, dy in sorted(((a, b) for a in range(-4, 5) for b in range(-4, 5)), key=lambda off: math.hypot(*off)):
+            q, own = self.hit(*self.ray(picture, x + dx, y + dy))
+            if q is not None and not own and SOIL + .02 < q[2] < .5 and math.hypot(dx, dy) <= 4:
+                return q
+        return p
+
     def stem(self, x, y):
         """Looks down with the camera at the hand, and measures the middle and the angle of the highest thing near a point."""
         eye, top = self.world.d.camera("hand").xpos.copy(), []
@@ -215,7 +225,7 @@ class Session:
 
     def do_pick(self, picture, x, y):
         self.needs(can=False)
-        w, p = self.world, self.point(picture, x, y)
+        w, p = self.world, self.plant(picture, x, y, self.point(picture, x, y))
         w.grip(False)
         w.go(float(p[0]), float(p[1]) - STAND)
         w.face(float(p[0]), float(p[1]))

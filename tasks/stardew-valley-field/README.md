@@ -68,7 +68,7 @@ print(ask("/summary"))
 
 `answer["pictures"]` holds the whole farm, the view from the mast, and the view of the camera at the hand, as PNG in base64. The model points at a place in a picture, and a tool goes there and acts. A tool does not say whether it worked. The model has 200 calls. **The day stands still while the model thinks**, so a result says how well it plans its time, not how fast it thinks.
 
-To show that these tools are enough, a script that points at the right places with an error of up to 2 pixels won 14 of 16 days on seeds 100 to 115 through them, and 59 of 64 on seeds 100 to 163, see [pilot/by_tools.py](pilot/by_tools.py). In the lost days it pointed 2 pixels beside a thin plant, and then the robot stood in front of it. The script knows where to point, so this says nothing about the eyes of a model. Claude Opus 5.6 played one day, seed 200, from the pictures alone and won it after 374.9 s and 20 calls. That was one day, and no measurement. The first pictures take up to a minute, because the farm is built then.
+To show that these tools are enough, a script that points at the right places with an error of up to 2 pixels won 16 of 16 days on seeds 100 to 115 through them, and 64 of 64 on seeds 100 to 163, see [pilot/by_tools.py](pilot/by_tools.py). The script knows where to point, so this says nothing about the eyes of a model. Claude Opus 5.6 played one day, seed 200, from the pictures alone and won it after 374.9 s and 20 calls. That was one day with an earlier version of the tools, and no measurement. The first pictures take up to a minute, because the farm is built then.
 
 ## Results
 
