@@ -39,7 +39,7 @@ From `python -m pilot.measure grasp`, `day`, and `clock` in this folder.
 
 - The answer of the maintainers to the pictures of the new look
 - Commit, and play the table again with `--again`
-- Play the trials on Linux, for example with the workflow Replay in the fork
+- Play the trials on Linux again after the last change. On 1 January 2027 all 64 trials of commit 782d39a ended there as in the table
 - Look through the camera at the hand: it does not show what the gripper holds
 - One model has played one day through the tools. Play more days before the README says how well a model does
 - `pick` misses a plant when the point lies 2 pixels beside it, and then the robot hides the plant in the picture `farm`. The ripe and the young plants look much alike in that picture
