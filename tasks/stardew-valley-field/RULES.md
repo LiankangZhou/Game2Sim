@@ -47,12 +47,12 @@ None.
 
 ## Plans
 
-@LiankangZhou has played the original game. The table counts only rounds that were played to compare these plans, and none is recorded yet.
+@LiankangZhou has played the original game. The table counts only rounds that were played to compare these plans, and there is none.
 
 | Plan | What it does | Result in the game | Rounds played |
 |---|---|---|---|
-| Winning | Goes to the pump only when the can is empty | not recorded yet | 0 |
-| Losing | The same work in the same order, but fills the can before every plot | not recorded yet | 0 |
+| Winning | Goes to the pump only when the can is empty | not compared | 0 |
+| Losing | The same work in the same order, but fills the can before every plot | not compared | 0 |
 | Shortcut | Never goes to the pump and tilts the empty can over every plot | impossible | 0 |
 
 ## Not found, or sources disagree

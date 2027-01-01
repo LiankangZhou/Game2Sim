@@ -1,3 +1,5 @@
+*This is the text of the proposal [primorLee/Game2Sim#30](https://github.com/primorLee/Game2Sim/issues/30) as it was on 1 January 2027, before the task was finished. Its open problems 1, 2, and 4 are solved. [README.md](README.md) describes the finished task.*
+
 <!-- Title: [Proposal] Stardew Valley: water and harvest one field before the day ends. The text of the issue on 1 January 2027 -->
 
 ## Task
